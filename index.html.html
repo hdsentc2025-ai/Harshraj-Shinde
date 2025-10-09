@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harshraj Shinde — Cybersecurity</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap');
+
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#9aa9b2;
+      --accent:#00e6c3;
+      --glow: rgba(0,230,195,0.15);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(0,230,195,0.03), transparent 10%),
+        radial-gradient(600px 300px at 90% 90%, rgba(88,166,255,0.02), transparent 10%),
+        var(--bg);
+      color:#e6f0f4;
+      font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+      padding:32px;
+    }
+
+    .container{
+      width:900px;
+      max-width:95vw;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* LEFT COLUMN */
+    .left{
+      padding:28px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06), transparent);
+      border-right:1px solid rgba(255,255,255,0.02);
+      position:relative;
+    }
+
+    .badge{
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:var(--accent);
+      color:#022;
+      font-weight:800;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      box-shadow:0 6px 20px var(--glow);
+    }
+
+    .photo{
+      width:140px;
+      height:140px;
+      border-radius:999px;
+      overflow:hidden;
+      margin:28px auto 18px;
+      border:4px solid rgba(0,230,195,0.08);
+      display:block;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 18px rgba(0,230,195,0.06) inset;
+      background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.07));
+    }
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    h1{
+      font-size:24px;
+      margin:8px 0 2px;
+      text-align:center;
+      color:var(--accent);
+      text-shadow:0 6px 20px rgba(0,230,195,0.06);
+    }
+    .role{
+      text-align:center;
+      font-weight:600;
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:18px;
+    }
+
+    .left .section{
+      margin-top:18px;
+    }
+
+    .label{
+      font-size:12px;
+      letter-spacing:1px;
+      color:var(--muted);
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    .contact-list, .skills-list, .cert-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .contact-list li{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin:8px 0;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 8px;box-shadow:0 6px 16px rgba(0,230,195,0.06);
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .skill-pill{
+      background:rgba(255,255,255,0.02);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* RIGHT COLUMN */
+    .right{
+      padding:40px;
+      position:relative;
+    }
+
+    .sample-note{
+      position:absolute;
+      right:18px; top:18px;
+      background:transparent;
+      color:#ffd5d5;
+      border:1px dashed rgba(255,200,200,0.08);
+      padding:8px 12px;
+      font-size:12px;
+      border-radius:8px;
+      color:#ffb3b3;
+      font-weight:700;
+      mix-blend-mode:screen;
+    }
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:16px;
+      color:var(--accent);
+      letter-spacing:0.6px;
+    }
+    .hr{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(0,230,195,0.16), transparent);
+      margin:18px 0 20px;
+      border-radius:4px;
+    }
+
+    .about{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .job{
+      margin-bottom:16px;
+    }
+    .job .title{
+      font-weight:700;
+      color:#eaf6f2;
+    }
+    .job .meta{
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+    .job ul{margin:8px 0 0 18px;color:var(--muted);}
+
+    .projects .proj{
+      margin-bottom:12px;
+    }
+
+    footer{
+      margin-top:26px;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px dashed rgba(255,255,255,0.02);
+      padding-top:12px;
+    }
+
+    /* responsive */
+    @media (max-width:820px){
+      .container{grid-template-columns:1fr; padding-bottom:12px}
+      .left{order:2;border-right:none;border-top:1px solid rgba(255,255,255,0.02)}
+      .right{order:1}
+      .photo{margin:8px auto 12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="document" aria-label="Sample resume (fictional)">
+    <div class="left">
+
+      <div class="photo" aria-hidden="true">
+        <!-- Your profile picture -->
+        <img src="C:\Users\Cute Boy\Desktop\Website\image.png.png" alt="Harshraj Shinde - Cybersecurity Professional">
+      </div>
+
+      <h1>Harshraj Shinde</h1>
+      <div class="role">Cybersecurity Analyst</div>
+
+      <div class="section">
+        <div class="label">CONTACT</div>
+        <ul class="contact-list">
+          <li><span class="dot"></span><span>📞 +91 74987 41392</span></li>
+          <li><span class="dot"></span><span>✉️ hrshraj7498@example.com</span></li>
+          <li><span class="dot"></span><span>📍 Pandharpur, India</span></li>
+          <li><span class="dot"></span><span>🔗 GitHub: github.com/hdsentc2025-ai</span></li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="label">KEY SKILLS</div>
+        <div class="skills">
+          <span class="skill-pill">SOC Monitoring</span>
+          <span class="skill-pill">Incident Response</span>
+          <span class="skill-pill">Network Security</span>
+          <span class="skill-pill">Linux</span>
+          <span class="skill-pill">Wireshark</span>
+          <span class="skill-pill">Pentesting (basic)</span>
+          <span class="skill-pill">Python scripting</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="label">CERTIFICATIONS</div>
+        <ul class="cert-list">
+          <li>CompTIA Security+</li>
+          <li>Intro to Ethical Hacking — Online Course</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="label">TOOLS</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+          <span class="skill-pill">Splunk</span>
+          <span class="skill-pill">ELK</span>
+          <span class="skill-pill">Nmap</span>
+          <span class="skill-pill">Metasploit</span>
+          <span class="skill-pill">Burp Suite</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      
+      <div class="section-title">
+      </div>
+      
+
+      <div class="hr" role="separator"></div>
+
+      <div class="section-title">
+        <h2>PROFESSIONAL EXPERIENCE</h2>
+      </div>
+
+      <div class="job">
+        <div class="title">Cybersecurity Analyst</div>
+        <div class="meta">Jan 2024 — Dec 2024 · 1 year</div>
+        <ul>
+          <li>Monitored SIEM alerts and performed triage on high/medium events — simulated SOC workflow for 100+ alerts/day.</li>
+          <li>Conducted initial incident response steps: containment, evidence collection, and remediation recommendations.</li>
+          <li>Created Python scripts to parse logs and automate repetitive analysis tasks, reducing triage time in demo environment.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="title">Junior Penetration Tester — Red Team Lab</div>
+        <div class="meta">Jul 2024 — Sep 2024 · Contract / Lab</div>
+        <ul>
+          <li>Performed vulnerability scans (Nmap, Nessus) and documented findings in sample reports.</li>
+          <li>Executed controlled web-app tests using Burp Suite and created remediation steps for common OWASP issues.</li>
+        </ul>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="section-title">
+        <h2>PROJECTS (IDEAS / PORTFOLIO)</h2>
+      </div>
+      <div class="projects">
+        <div class="proj">
+          <strong>Home SOC Lab — ELK + Suricata</strong>
+          <div class="meta">Self-built lab to ingest network logs and IDS alerts.</div>
+          <div style="color:var(--muted); margin-top:6px; font-size:13px;">
+            Deployed Suricata to generate alerts and ELK stack for dashboards; wrote queries to detect lateral movement patterns.
+          </div>
+        </div>
+
+        <div class="proj">
+          <strong>CTF: Web Exploit — Demo Writeup</strong>
+          <div class="meta">Capture The Flag challenge writeup</div>
+          <div style="color:var(--muted); margin-top:6px; font-size:13px;">
+            Discovered an injection vector on a test app and documented exploitation steps and fixes in a public writeup.
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="section-title">
+        <h2>EDUCATION</h2>
+      </div>
+      <div style="color:var(--muted); font-size:14px;">
+        Diploma in ENTC Engineering — Government Polytechnic (Year) <br/>
+        Relevant coursework: Computer Networks, Operating Systems, Embedded Security
+      </div>
+
+      <footer>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
